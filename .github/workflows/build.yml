@@ -10,7 +10,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
-      - run: unzip *.zip -d mod && cd mod && chmod +x gradlew && ./gradlew build
+      - run: |
+          unzip -o "$(ls -S *.zip | head -n 1)" -d mod
+          cd mod
+          chmod +x gradlew
+          ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: arcaneascension-jar
